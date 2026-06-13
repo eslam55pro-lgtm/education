@@ -1,0 +1,169 @@
+/* ملف الألوان */
+:root {
+    /* الألوان الأساسية */
+    --primary-color: #2C3E50;
+    --secondary-color: #E74C3C;
+    --accent-color: #3498DB;
+    
+    /* الألوان المساعدة */
+    --light-color: #F8F9FA;
+    --dark-color: #1A252F;
+    --success-color: #2ECC71;
+    --warning-color: #F39C12;
+    --danger-color: #E74C3C;
+    --info-color: #3498DB;
+    
+    /* درجات الرمادي */
+    --gray-100: #F8F9FA;
+    --gray-200: #E9ECEF;
+    --gray-300: #DEE2E6;
+    --gray-400: #CED4DA;
+    --gray-500: #ADB5BD;
+    --gray-600: #6C757D;
+    --gray-700: #495057;
+    --gray-800: #343A40;
+    --gray-900: #1A252F;
+    
+    /* الظلال */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+    --shadow-xl: 0 12px 24px rgba(0,0,0,0.18);
+    
+    /* التدرجات */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    --gradient-secondary: linear-gradient(135deg, var(--secondary-color), var(--warning-color));
+    --gradient-success: linear-gradient(135deg, var(--success-color), #27AE60);
+    --gradient-dark: linear-gradient(135deg, var(--dark-color), #2C3E50);
+    
+    /* الشفافية */
+    --overlay-light: rgba(255, 255, 255, 0.9);
+    --overlay-dark: rgba(0, 0, 0, 0.7);
+    --overlay-primary: rgba(44, 62, 80, 0.8);
+    
+    /* تأثيرات */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 30px;
+}
+
+/* وضع الظلام */
+[data-theme="dark"] {
+    --primary-color: #3498DB;
+    --secondary-color: #E74C3C;
+    --accent-color: #2ECC71;
+    --light-color: #121212;
+    --dark-color: #F8F9FA;
+    
+    --gray-100: #1A252F;
+    --gray-200: #2C3E50;
+    --gray-300: #34495E;
+    --gray-400: #7F8C8D;
+    --gray-500: #95A5A6;
+    --gray-600: #BDC3C7;
+    --gray-700: #ECF0F1;
+    --gray-800: #F8F9FA;
+    --gray-900: #FFFFFF;
+}
+
+/* فئات الألوان المساعدة */
+.bg-primary { background-color: var(--primary-color); }
+.bg-secondary { background-color: var(--secondary-color); }
+.bg-accent { background-color: var(--accent-color); }
+.bg-light { background-color: var(--light-color); }
+.bg-dark { background-color: var(--dark-color); }
+.bg-success { background-color: var(--success-color); }
+.bg-warning { background-color: var(--warning-color); }
+.bg-danger { background-color: var(--danger-color); }
+.bg-info { background-color: var(--info-color); }
+
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+.text-accent { color: var(--accent-color); }
+.text-light { color: var(--light-color); }
+.text-dark { color: var(--dark-color); }
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-danger { color: var(--danger-color); }
+.text-info { color: var(--info-color); }
+
+/* تأثيرات التدرج */
+.gradient-primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.gradient-secondary {
+    background: var(--gradient-secondary);
+    color: white;
+}
+
+.gradient-success {
+    background: var(--gradient-success);
+    color: white;
+}
+
+.gradient-dark {
+    background: var(--gradient-dark);
+    color: white;
+}
+
+/* الظلال */
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+
+/* الزوايا الدائرية */
+.rounded-sm { border-radius: var(--border-radius-sm); }
+.rounded-md { border-radius: var(--border-radius-md); }
+.rounded-lg { border-radius: var(--border-radius-lg); }
+.rounded-xl { border-radius: var(--border-radius-xl); }
+.rounded-full { border-radius: 9999px; }
+
+/* التحولات */
+.transition-fast { transition: var(--transition-fast); }
+.transition-normal { transition: var(--transition-normal); }
+.transition-slow { transition: var(--transition-slow); }
+
+/* تأثيرات خاصة */
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.hover-grow:hover {
+    transform: scale(1.05);
+}
+
+.hover-shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+    );
+    transform: rotate(30deg);
+    transition: var(--transition-normal);
+    opacity: 0;
+}
+
+.hover-shine:hover::after {
+    opacity: 1;
+    transform: rotate(30deg) translate(20%, 20%);
+}

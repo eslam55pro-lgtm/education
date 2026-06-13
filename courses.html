@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكورسات - منصة المحمدي التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* =============================================
+   TABLE OF CONTENTS
+   =============================================
+   1. CSS VARIABLES (Light & Dark Themes)
+   2. RESET & GLOBAL STYLES
+   3. LAYOUT & CONTAINER
+   4. HEADER & NAVIGATION
+   5. BUTTONS (Enhanced Design)
+   6. STAGE SELECTION CARDS
+   7. COURSES SECTION
+   8. COURSE DETAILS & TABS
+   9. VIDEOS & PDFS SECTION
+   10. MODALS & FORMS
+   11. THEME TOGGLE BUTTON
+   12. UTILITIES & ANIMATIONS
+   13. RESPONSIVE DESIGN
+   ============================================= */
+
+/* =============================================
+   1. CSS VARIABLES (Light & Dark Themes)
+   ============================================= */
+:root {
+    /* Light Theme Colors - Modern Elegant Palette */
+    --primary: #1e2a3a;
+    --primary-light: #2c3e50;
+    --secondary: #0f172a;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --accent-dark: #4f46e5;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #06b6d4;
+    
+    /* Neutral Colors */
+    --white: #ffffff;
+    --black: #0f172a;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    
+    /* Backgrounds */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --bg-card: #ffffff;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+    --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --gradient-stage: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+    --gradient-dark: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 20px 35px -8px rgba(99, 102, 241, 0.3);
+    
+    /* Border Radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
+    --spacing-4xl: 6rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Container */
+    --container-max: 1280px;
+    --container-padding: 1.5rem;
+    
+    /* Font */
+    --font-sans: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark Theme Variables */
+.dark-mode {
+    --primary: #e2e8f0;
+    --primary-light: #f1f5f9;
+    --secondary: #94a3b8;
+    --accent: #818cf8;
+    --accent-light: #a5b4fc;
+    --accent-dark: #6366f1;
+    
+    --white: #0f172a;
+    --black: #f8fafc;
+    --gray-50: #1e293b;
+    --gray-100: #334155;
+    --gray-200: #475569;
+    --gray-300: #64748b;
+    --gray-400: #94a3b8;
+    --gray-500: #cbd5e1;
+    --gray-600: #e2e8f0;
+    --gray-700: #f1f5f9;
+    --gray-800: #f8fafc;
+    --gray-900: #ffffff;
+    
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-card: #1e293b;
+    
+    --gradient-stage: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* =============================================
+   2. RESET & GLOBAL STYLES
+   ============================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--primary);
+    line-height: 1.6;
+    transition: background-color var(--transition-base), color var(--transition-base);
+    min-height: 100vh;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+    text-align: right;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =============================================
+   3. LAYOUT & CONTAINER
+   ============================================= */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    width: 100%;
+}
+
+.section {
+    padding: var(--spacing-4xl) 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+    position: relative;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+/* =============================================
+   4. HEADER & NAVIGATION
+   ============================================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--gray-200);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+
+.navbar {
+    padding: var(--spacing-md) 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo h1 {
+    font-size: 1.75rem;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: -0.25rem;
+}
+
+.sub-logo {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.nav-link {
+    font-weight: 600;
+    transition: color var(--transition-fast);
+    position: relative;
+    padding: var(--spacing-xs) 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+    transition: width var(--transition-base);
+    border-radius: var(--radius-full);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent);
+}
+
+.nav-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary);
+    transition: color var(--transition-fast);
+}
+
+.menu-toggle:hover {
+    color: var(--accent);
+}
+
+/* =============================================
+   5. BUTTONS (Enhanced Design)
+   ============================================= */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: 0.75rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-base);
+    z-index: -1;
+}
+
+.btn-secondary:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.btn-secondary:hover {
+    color: white;
+    border-color: transparent;
+}
+
+/* Success Button */
+.btn-success {
+    background: var(--gradient-success);
+    color: white;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--gray-300);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background: transparent;
+    color: var(--gray-600);
+}
+
+.btn-ghost:hover {
+    color: var(--accent);
+    transform: translateX(-4px);
+}
+
+/* Login Button */
+.login-btn {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+}
+
+.login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-base);
+    z-index: -1;
+    border-radius: var(--radius-full);
+}
+
+.login-btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.login-btn:hover {
+    color: white;
+    border-color: transparent;
+}
+
+/* Subscribe Button */
+.subscribe-btn {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.subscribe-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Back Button */
+.back-btn {
+    background: var(--bg-tertiary);
+    color: var(--primary);
+    padding: 0.6rem 1.25rem;
+    gap: var(--spacing-xs);
+}
+
+.back-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateX(-4px);
+}
+
+/* Stage Button */
+.stage-btn {
+    background: var(--gradient-primary);
+    color: white;
+    width: 100%;
+    padding: 0.875rem;
+    font-size: 1rem;
+}
+
+/* View Course Button */
+.view-course-btn {
+    background: var(--gradient-primary);
+    color: white;
+    width: 100%;
+}
+
+/* Watch Button */
+.watch-btn {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+}
+
+/* Preview & Download Buttons */
+.preview-btn {
+    background: var(--gradient-secondary);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+.download-btn {
+    background: var(--gradient-success);
+    color: white;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+/* Submit Button */
+.submit-btn {
+    background: var(--gradient-primary);
+    color: white;
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Filter Buttons */
+.filter-btn {
+    padding: 0.5rem 1.5rem;
+    background: transparent;
+    border: 2px solid var(--gray-300);
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+/* Tab Buttons */
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--gray-500);
+    cursor: pointer;
+    position: relative;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    border-radius: var(--radius-md);
+}
+
+.tab-btn:hover {
+    color: var(--accent);
+    background: var(--bg-tertiary);
+}
+
+.tab-btn.active {
+    color: var(--accent);
+    background: var(--bg-tertiary);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 2px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+/* =============================================
+   6. STAGE SELECTION CARDS
+   ============================================= */
+.stage-selection {
+    padding: var(--spacing-4xl) 0;
+    background: var(--gradient-stage);
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+.stages-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-2xl);
+    max-width: 1000px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.stage-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-2xl);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    border: 1px solid var(--gray-200);
+    position: relative;
+    overflow: hidden;
+}
+
+.stage-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+}
+
+.stage-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-2xl);
+}
+
+.stage-icon {
+    font-size: 4rem;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: var(--spacing-lg);
+}
+
+.stage-card h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--primary);
+}
+
+.stage-card p {
+    color: var(--gray-500);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.6;
+}
+
+/* =============================================
+   7. COURSES SECTION
+   ============================================= */
+.courses-content {
+    padding: var(--spacing-4xl) 0;
+    min-height: calc(100vh - 80px);
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-2xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.courses-filter {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-md);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-xl);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.courses-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: var(--spacing-xl);
+}
+
+.course-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 1px solid var(--gray-200);
+}
+
+.course-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+.course-item-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.course-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+}
+
+.course-item:hover .course-item-image img {
+    transform: scale(1.05);
+}
+
+.course-type {
+    position: absolute;
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+    background: var(--gradient-primary);
+    color: white;
+    padding: 0.25rem var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.course-item-content {
+    padding: var(--spacing-lg);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-item-content h4 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--primary);
+}
+
+.course-item-content p {
+    color: var(--gray-500);
+    margin-bottom: var(--spacing-md);
+    flex: 1;
+    line-height: 1.5;
+}
+
+.course-item-stats {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+.course-item-stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* =============================================
+   8. COURSE DETAILS & TABS
+   ============================================= */
+.course-details {
+    animation: fadeIn var(--transition-base);
+}
+
+.details-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.details-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-200);
+}
+
+.course-info {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.course-detail-image {
+    width: 320px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.info-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.course-meta {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-md);
+    color: var(--gray-500);
+    flex-wrap: wrap;
+}
+
+.course-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    border-bottom: 2px solid var(--gray-200);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+    animation: fadeIn var(--transition-base);
+}
+
+/* =============================================
+   9. VIDEOS & PDFS SECTION
+   ============================================= */
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.video-item {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.video-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.video-thumbnail {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.video-thumbnail:hover .video-overlay {
+    opacity: 1;
+}
+
+.video-overlay i {
+    color: white;
+    font-size: 3rem;
+    transform: scale(1);
+    transition: transform var(--transition-fast);
+}
+
+.video-thumbnail:hover .video-overlay i {
+    transform: scale(1.15);
+}
+
+.video-duration {
+    position: absolute;
+    bottom: var(--spacing-sm);
+    left: var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+}
+
+.video-info {
+    padding: var(--spacing-md);
+}
+
+.video-info h5 {
+    margin-bottom: var(--spacing-xs);
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+.video-info p {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* PDFs List */
+.pdfs-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.pdf-item {
+    display: flex;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    align-items: center;
+    transition: all var(--transition-base);
+}
+
+.pdf-item:hover {
+    transform: translateX(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.pdf-icon {
+    font-size: 2.5rem;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.pdf-info {
+    flex: 1;
+}
+
+.pdf-info h5 {
+    margin-bottom: var(--spacing-xs);
+    color: var(--primary);
+}
+
+.pdf-info p {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.pdf-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.pdf-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+/* Description Tab */
+.description-content h4 {
+    margin: var(--spacing-lg) 0 var(--spacing-md);
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.description-content ul {
+    padding-right: var(--spacing-xl);
+    color: var(--gray-600);
+}
+
+.description-content li {
+    margin-bottom: var(--spacing-sm);
+    position: relative;
+}
+
+.description-content li::before {
+    content: '✓';
+    position: absolute;
+    right: -1.25rem;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Empty States */
+.no-courses,
+.no-content {
+    text-align: center;
+    padding: var(--spacing-3xl);
+    color: var(--gray-500);
+    font-size: 1.1rem;
+    grid-column: 1 / -1;
+}
+
+/* =============================================
+   10. MODALS & FORMS
+   ============================================= */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    animation: fadeIn var(--transition-base);
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border-radius: var(--radius-2xl);
+    max-width: 520px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--spacing-2xl);
+    position: relative;
+    box-shadow: var(--shadow-2xl);
+    border: 1px solid var(--gray-200);
+    animation: slideUp var(--transition-base);
+}
+
+.close-modal {
+    position: absolute;
+    top: var(--spacing-lg);
+    left: var(--spacing-lg);
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--gray-500);
+    transition: all var(--transition-fast);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+}
+
+.close-modal:hover {
+    background: var(--bg-tertiary);
+    color: var(--danger);
+}
+
+.modal-subtitle {
+    text-align: center;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+    color: var(--gray-500);
+}
+
+.modal-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.modal-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.875rem var(--spacing-md);
+    border: 2px solid var(--gray-300);
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+    background: var(--bg-primary);
+    color: var(--primary);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.file-preview {
+    margin-top: var(--spacing-sm);
+    max-width: 100px;
+}
+
+.file-preview img {
+    width: 100%;
+    border-radius: var(--radius-md);
+}
+
+.payment-info {
+    background: var(--bg-tertiary);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.payment-info h4 {
+    color: var(--primary);
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+}
+
+.payment-info p {
+    color: var(--gray-500);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.9rem;
+}
+
+/* =============================================
+   11. THEME TOGGLE BUTTON
+   ============================================= */
+.theme-toggle {
+    position: fixed;
+    bottom: var(--spacing-xl);
+    right: var(--spacing-xl);
+    z-index: 99;
+}
+
+#themeBtn {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    color: white;
+}
+
+#themeBtn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-xl);
+}
+
+#themeBtn .fa-sun {
+    display: none;
+}
+
+.dark-mode #themeBtn .fa-moon {
+    display: none;
+}
+
+.dark-mode #themeBtn .fa-sun {
+    display: inline;
+}
+
+/* =============================================
+   12. UTILITIES & ANIMATIONS
+   ============================================= */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-dark);
+}
+
+/* Selection */
+::selection {
+    background: var(--accent);
+    color: white;
+}
+
+/* =============================================
+   13. RESPONSIVE DESIGN
+   ============================================= */
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: 1.25rem;
+        --spacing-4xl: 4rem;
+    }
+    
+    .courses-list {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    
+    /* Navigation */
+    .menu-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        flex-direction: column;
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .nav-buttons {
+        display: none;
+    }
+    
+    .nav-buttons.active {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    /* Section Title */
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    /* Stage Cards */
+    .stage-card {
+        min-width: 100%;
+        margin: 0 var(--spacing-md);
+        padding: var(--spacing-xl);
+    }
+    
+    .stage-icon {
+        font-size: 3rem;
+    }
+    
+    .stage-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    /* Courses */
+    .courses-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .course-info {
+        flex-direction: column;
+    }
+    
+    .course-detail-image {
+        width: 100%;
+        height: auto;
+        max-height: 220px;
+    }
+    
+    .content-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    /* Videos */
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* PDF Item */
+    .pdf-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .pdf-meta {
+        flex-direction: column;
+    }
+    
+    /* Modal */
+    .modal-content {
+        padding: var(--spacing-xl);
+        width: 95%;
+    }
+    
+    /* Theme Toggle */
+    .theme-toggle {
+        bottom: var(--spacing-lg);
+        right: var(--spacing-lg);
+    }
+    
+    #themeBtn {
+        width: 44px;
+        height: 44px;
+        font-size: 1.25rem;
+    }
+    
+    /* Filter Buttons */
+    .filter-buttons {
+        gap: var(--spacing-sm);
+    }
+    
+    .filter-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Tabs */
+    .tabs {
+        gap: var(--spacing-xs);
+    }
+    
+    .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --container-padding: 1rem;
+        --spacing-4xl: 3rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .course-item-stats {
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+    
+    .course-meta {
+        gap: var(--spacing-md);
+    }
+    
+    .course-meta span {
+        padding: 0.2rem var(--spacing-sm);
+        font-size: 0.8rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.25rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .theme-toggle,
+    .nav-buttons,
+    .menu-toggle,
+    .back-btn,
+    .filter-buttons,
+    .tabs button:not(.active),
+    .pdf-actions {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .course-details,
+    .details-content {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    .dark-mode {
+        --bg-primary: white;
+        --primary: black;
+    }
+}
+</style>
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+    <!-- Dark/Light Mode Toggle -->
+    <div class="theme-toggle">
+        <button id="themeBtn">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>المحمدي</h1>
+                    <span class="sub-logo">منصة التعليمية</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">الرئيسية</a>
+                    <a href="index.html#about" class="nav-link">عن المنصة</a>
+                    <a href="index.html#courses" class="nav-link">الكورسات</a>
+                    <a href="courses.html" class="nav-link active">مراحل التعليم</a>
+                    <a href="connect.html" class="nav-link">التواصل</a>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="btn login-btn" onclick="openLoginModal()">
+                        <span>تسجيل الدخول</span>
+                    </button>
+                    <button class="btn subscribe-btn" onclick="openSubscribeModal()">
+                        <span>اشتراك</span>
+                    </button>
+                </div>
+                
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Stage Selection -->
+    <section class="stage-selection">
+        <div class="container">
+            <h2 class="section-title">اختر مرحلتك الدراسية</h2>
+            <div class="stages-container">
+                <div class="stage-card" id="prepStage">
+                    <div class="stage-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>المرحلة الإعدادية</h3>
+                    <p>كورسات متخصصة لطلاب المرحلة الإعدادية</p>
+                    <button class="btn stage-btn" onclick="selectStage('اعدادي')">
+                        <span>عرض الكورسات</span>
+                    </button>
+                </div>
+                
+                <div class="stage-card" id="secStage">
+                    <div class="stage-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>المرحلة الثانوية</h3>
+                    <p>كورسات متقدمة لطلاب الثانوية العامة</p>
+                    <button class="btn stage-btn" onclick="selectStage('ثانوي')">
+                        <span>عرض الكورسات</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Content -->
+    <section id="coursesContent" class="courses-content" style="display: none;">
+        <div class="container">
+            <div class="content-header">
+                <button class="btn back-btn" onclick="goBackToStages()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>العودة للمراحل</span>
+                </button>
+                <h2 id="stageTitle" class="section-title"></h2>
+            </div>
+            
+            <div class="courses-filter">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="نصوص">النصوص</button>
+                    <button class="filter-btn" data-filter="قراءة">القراءة</button>
+                    <button class="filter-btn" data-filter="نحو">النحو</button>
+                </div>
+            </div>
+            
+            <div id="coursesList" class="courses-list"></div>
+            
+            <div id="courseDetails" class="course-details" style="display: none;">
+                <div class="details-header">
+                    <button class="btn back-btn" onclick="goBackToCourses()">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>العودة للكورسات</span>
+                    </button>
+                    <h3 id="courseTitle"></h3>
+                </div>
+                
+                <div class="details-content">
+                    <div class="course-info">
+                        <img id="courseImage" src="" alt="" class="course-detail-image">
+                        <div class="info-text">
+                            <p id="courseDescription"></p>
+                            <div class="course-meta">
+                                <span><i class="fas fa-video"></i> <span id="videoCount">0</span> فيديو</span>
+                                <span><i class="fas fa-file-pdf"></i> <span id="pdfCount">0</span> ملف PDF</span>
+                                <span><i class="fas fa-clock"></i> <span id="courseDuration">0</span> ساعة</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="videos">الفيديوهات</button>
+                        <button class="tab-btn" data-tab="pdfs">الملفات والامتحانات</button>
+                        <button class="tab-btn" data-tab="description">وصف الدورة</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div id="videosTab" class="tab-pane active">
+                            <div id="videosList" class="videos-grid"></div>
+                        </div>
+                        
+                        <div id="pdfsTab" class="tab-pane">
+                            <div id="pdfsList" class="pdfs-list"></div>
+                        </div>
+                        
+                        <div id="descriptionTab" class="tab-pane">
+                            <div class="description-content">
+                                <h4>متطلبات الدورة</h4>
+                                <ul id="requirementsList"></ul>
+                                
+                                <h4>مخرجات التعلم</h4>
+                                <ul id="outcomesList"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">رقم الهاتف</label>
+                    <input type="tel" id="loginPhone" required placeholder="أدخل رقم هاتفك">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور">
+                </div>
+                <div class="form-group">
+                    <label for="loginStage">المرحلة الدراسية</label>
+                    <select id="loginStage" required>
+                        <option value="">اختر المرحلة</option>
+                        <option value="اعدادي">إعدادي</option>
+                        <option value="ثانوي">ثانوي</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn submit-btn">
+                    <span>دخول</span>
+                </button>
+            </form>
+            <p class="modal-footer">ليس لديك حساب؟ <a href="#" onclick="closeLoginModal(); openSubscribeModal()">اشترك الآن</a></p>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div id="subscribeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSubscribeModal()">&times;</span>
+            <h2>اشتراك في المنصة</h2>
+            <p class="modal-subtitle">رسوم الاشتراك: 500 جنيهاً مصرياً</p>
+            <form id="subscribeForm">
+                <div class="form-group">
+                    <label for="studentName">الاسم الرباعي للطالب</label>
+                    <input type="text" id="studentName" required placeholder="أدخل الاسم الرباعي">
+                </div>
+                <div class="form-group">
+                    <label for="studentPhone">رقم هاتف الطالب</label>
+                    <input type="tel" id="studentPhone" required placeholder="أدخل رقم الهاتف">
+                </div>
+                <div class="form-group">
+                    <label for="parentPhone">رقم هاتف ولي الأمر</label>
+                    <input type="tel" id="parentPhone" required placeholder="أدخل رقم ولي الأمر">
+                </div>
+                <div class="form-group">
+                    <label for="governorate">المحافظة</label>
+                    <input type="text" id="governorate" required placeholder="أدخل المحافظة">
+                </div>
+                <div class="form-group">
+                    <label for="stage">المرحلة الدراسية</label>
+                    <select id="stage" required>
+                        <option value="">اختر المرحلة</option>
+                        <option value="اعدادي">إعدادي</option>
+                        <option value="ثانوي">ثانوي</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="grade">الصف الدراسي</label>
+                    <select id="grade" required>
+                        <option value="">اختر الصف</option>
+                        <option value="1">الصف الأول</option>
+                        <option value="2">الصف الثاني</option>
+                        <option value="3">الصف الثالث</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transferNumber">رقم التحويل</label>
+                    <input type="text" id="transferNumber" required placeholder="رقم التحويل من البنك">
+                </div>
+                <div class="form-group">
+                    <label for="transferFrom">التحويل من رقم</label>
+                    <input type="tel" id="transferFrom" required placeholder="رقم الهاتف الذي تم التحويل منه">
+                </div>
+                <div class="form-group">
+                    <label for="transferImage">صورة التحويل</label>
+                    <input type="file" id="transferImage" accept="image/*" required>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+                <div class="payment-info">
+                    <h4>بيانات التحويل:</h4>
+                    <p><strong>رقم الحساب:</strong> 123456789</p>
+                    <p><strong>اسم المستفيد:</strong> أسامة المحمدي</p>
+                    <p><strong>البنك:</strong> البنك الأهلي المصري</p>
+                </div>
+                <button type="submit" class="btn submit-btn">
+                    <span>إرسال طلب الاشتراك</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="data.js"></script>
+    <script>
+        // دالة لاختيار المرحلة
+        function selectStage(stage) {
+            const userStage = localStorage.getItem('userStage');
+            
+            if (!userStage) {
+                openLoginModal();
+                return;
+            }
+            
+            if (userStage !== stage) {
+                showNotification('الكورسات متاحة فقط لطلاب المرحلة ' + (stage === 'اعدادي' ? 'الإعدادية' : 'الثانوية'), 'error');
+                return;
+            }
+            
+            // عرض محتوى الكورسات
+            document.querySelector('.stage-selection').style.display = 'none';
+            document.getElementById('coursesContent').style.display = 'block';
+            document.getElementById('stageTitle').textContent = stage === 'اعدادي' ? 'كورسات المرحلة الإعدادية' : 'كورسات المرحلة الثانوية';
+            
+            // تحميل الكورسات
+            loadCourses(stage);
+        }
+        
+        // دالة لتحميل الكورسات
+        function loadCourses(stage) {
+            const courses = getCoursesByStage(stage);
+            const coursesList = document.getElementById('coursesList');
+            
+            coursesList.innerHTML = '';
+            
+            if (courses.length === 0) {
+                coursesList.innerHTML = '<p class="no-courses">لا توجد كورسات متاحة لهذه المرحلة حالياً.</p>';
+                return;
+            }
+            
+            courses.forEach(course => {
+                const courseElement = document.createElement('div');
+                courseElement.className = 'course-item';
+                courseElement.innerHTML = `
+                    <div class="course-item-image">
+                        <img src="${course.thumbnail}" alt="${course.title}">
+                        <span class="course-type">${course.type}</span>
+                    </div>
+                    <div class="course-item-content">
+                        <h4>${course.title}</h4>
+                        <p>${course.description}</p>
+                        <div class="course-item-stats">
+                            <span><i class="fas fa-video"></i> ${course.videos}</span>
+                            <span><i class="fas fa-file-pdf"></i> ${course.pdfs}</span>
+                            <span><i class="fas fa-chart-bar"></i> ${course.tests}</span>
+                        </div>
+                        <button class="btn view-course-btn" onclick="viewCourseDetails(${course.id})">
+                            <span>عرض الدورة</span>
+                        </button>
+                    </div>
+                `;
+                coursesList.appendChild(courseElement);
+            });
+            
+            // إعداد مرشحات الكورسات
+            setupCourseFilters();
+        }
+        
+        // دالة لعرض تفاصيل الكورس
+        function viewCourseDetails(courseId) {
+            // البحث عن الكورس
+            let course;
+            const userStage = localStorage.getItem('userStage');
+            const courses = getCoursesByStage(userStage);
+            course = courses.find(c => c.id === courseId);
+            
+            if (!course) {
+                showNotification('الكورس غير متاح', 'error');
+                return;
+            }
+            
+            // تحديث الواجهة
+            document.getElementById('coursesList').style.display = 'none';
+            document.getElementById('courseDetails').style.display = 'block';
+            
+            // تعيين بيانات الكورس
+            document.getElementById('courseTitle').textContent = course.title;
+            document.getElementById('courseImage').src = course.thumbnail;
+            document.getElementById('courseImage').alt = course.title;
+            document.getElementById('courseDescription').textContent = course.description;
+            document.getElementById('videoCount').textContent = course.videos;
+            document.getElementById('pdfCount').textContent = course.pdfs;
+            
+            // تحميل الفيديوهات
+            loadCourseVideos(courseId);
+            
+            // تحميل ملفات PDF
+            loadCoursePdfs(courseId);
+            
+            // إعداد محتوى الوصف
+            setupCourseDescription(course);
+        }
+        
+        // دالة لتحميل فيديوهات الكورس
+        function loadCourseVideos(courseId) {
+            const videos = getVideosByCourse(courseId);
+            const videosList = document.getElementById('videosList');
+            
+            videosList.innerHTML = '';
+            
+            if (videos.length === 0) {
+                videosList.innerHTML = '<p class="no-content">لا توجد فيديوهات متاحة لهذا الكورس حالياً.</p>';
+                return;
+            }
+            
+            videos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'video-item';
+                videoElement.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="video-duration">${video.duration}</span>
+                    </div>
+                    <div class="video-info">
+                        <h5>${video.title}</h5>
+                        <p>${video.description}</p>
+                        <button class="btn watch-btn" onclick="watchVideo('${video.url}')">
+                            <span>مشاهدة</span>
+                        </button>
+                    </div>
+                `;
+                videosList.appendChild(videoElement);
+            });
+        }
+        
+        // دالة لتحميل ملفات PDF للكورس
+        function loadCoursePdfs(courseId) {
+            const pdfs = getPdfsByCourse(courseId);
+            const pdfsList = document.getElementById('pdfsList');
+            
+            pdfsList.innerHTML = '';
+            
+            if (pdfs.length === 0) {
+                pdfsList.innerHTML = '<p class="no-content">لا توجد ملفات متاحة لهذا الكورس حالياً.</p>';
+                return;
+            }
+            
+            pdfs.forEach(pdf => {
+                const pdfElement = document.createElement('div');
+                pdfElement.className = 'pdf-item';
+                pdfElement.innerHTML = `
+                    <div class="pdf-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="pdf-info">
+                        <h5>${pdf.title}</h5>
+                        <p>${pdf.description}</p>
+                        <div class="pdf-meta">
+                            <span>${pdf.size}</span>
+                            <div class="pdf-actions">
+                                <button class="btn preview-btn" onclick="previewPdf('${pdf.url}')">
+                                    <span>عرض</span>
+                                </button>
+                                <button class="btn download-btn" onclick="downloadPdf('${pdf.url}', '${pdf.title}')">
+                                    <span>تحميل</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                pdfsList.appendChild(pdfElement);
+            });
+        }
+        
+        // دالة لإعداد وصف الكورس
+        function setupCourseDescription(course) {
+            const requirementsList = document.getElementById('requirementsList');
+            const outcomesList = document.getElementById('outcomesList');
+            
+            // المتطلبات (مثال)
+            requirementsList.innerHTML = `
+                <li>معرفة أساسية باللغة العربية</li>
+                <li>اتصال بالإنترنت</li>
+                <li>جهاز كمبيوتر أو هاتف ذكي</li>
+            `;
+            
+            // مخرجات التعلم (مثال)
+            outcomesList.innerHTML = `
+                <li>فهم قواعد ${course.type} بشكل كامل</li>
+                <li>القدرة على تطبيق القواعد في التمارين</li>
+                <li>تحسين مهارات الكتابة والتعبير</li>
+                <li>التحضير للامتحانات المدرسية</li>
+            `;
+        }
+        
+        // دالة للعودة لاختيار المرحلة
+        function goBackToStages() {
+            document.querySelector('.stage-selection').style.display = 'block';
+            document.getElementById('coursesContent').style.display = 'none';
+        }
+        
+        // دالة للعودة لقائمة الكورسات
+        function goBackToCourses() {
+            document.getElementById('coursesList').style.display = 'grid';
+            document.getElementById('courseDetails').style.display = 'none';
+        }
+        
+        // إعداد مرشحات الكورسات
+        function setupCourseFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المختار
+                    this.classList.add('active');
+                    
+                    // تصفية الكورسات
+                    const filter = this.getAttribute('data-filter');
+                    filterCourses(filter);
+                });
+            });
+        }
+        
+        // دالة لتصفية الكورسات
+        function filterCourses(filter) {
+            const courseItems = document.querySelectorAll('.course-item');
+            
+            courseItems.forEach(item => {
+                const courseType = item.querySelector('.course-type').textContent;
+                
+                if (filter === 'all' || courseType === filter) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // دالة لمشاهدة الفيديو
+        function watchVideo(url) {
+            // يمكنك استبدال هذا بمنتج فيديو حقيقي
+            window.open(url, '_blank');
+        }
+        
+        // دالة لعرض PDF
+        function previewPdf(url) {
+            window.open(url, '_blank');
+        }
+        
+        // دالة لتحميل PDF
+        function downloadPdf(url, filename) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename + '.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // إعداد تبويبات تفاصيل الكورس
+        function setupCourseTabs() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // إزالة النشاط من جميع الأزرار والتبويبات
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabPanes.forEach(pane => pane.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر والتبويب المختار
+                    this.classList.add('active');
+                    document.getElementById(tabId + 'Tab').classList.add('active');
+                });
+            });
+        }
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق من تسجيل الدخول
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                localStorage.setItem('userStage', user.stage);
+            }
+            
+            // إعداد التبويبات
+            setupCourseTabs();
+        });
+    </script>
+    
+    <style>
+        /* تنسيقات إضافية لصفحة الكورسات */
+        .stage-selection {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+        }
+        
+        .stages-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        .stage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+        }
+        
+        body.dark-mode .stage-card {
+            background: #2c3e50;
+        }
+        
+        .stage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stage-icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .stage-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .stage-card h3 {
+            color: var(--light);
+        }
+        
+        .stage-card p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .stage-btn {
+            background: var(--primary);
+            width: 100%;
+        }
+        
+        .stage-btn::before {
+            background: var(--accent);
+        }
+        
+        .courses-content {
+            padding: 5rem 0;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .back-btn {
+            background: var(--gray-200);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        body.dark-mode .back-btn {
+            background: #2c3e50;
+            color: var(--light);
+        }
+        
+        .back-btn::before {
+            background: var(--accent);
+        }
+        
+        .back-btn:hover span {
+            color: white;
+        }
+        
+        .courses-filter {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+        
+        body.dark-mode .courses-filter {
+            background: #2c3e50;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--gray-300);
+            background: transparent;
+            color: var(--dark);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        body.dark-mode .filter-btn {
+            color: var(--light);
+            border-color: var(--gray-600);
+        }
+        
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body.dark-mode .course-item {
+            background: #2c3e50;
+        }
+        
+        .course-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-item-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .course-type {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--secondary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .course-item-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-item-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .course-item-content h4 {
+            color: var(--light);
+        }
+        
+        .course-item-content p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+        
+        .course-item-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .course-item-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .view-course-btn {
+            background: var(--accent);
+            width: 100%;
+        }
+        
+        .view-course-btn::before {
+            background: var(--primary);
+        }
+        
+        .course-details {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .details-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .details-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .details-content {
+            background: #2c3e50;
+        }
+        
+        .course-info {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .course-detail-image {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .info-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            color: var(--gray);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--gray-200);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        body.dark-mode .tabs {
+            border-color: var(--gray-600);
+        }
+        
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            color: var(--accent);
+        }
+        
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .video-item {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        body.dark-mode .video-item {
+            background: #1a252f;
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-thumbnail:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .video-overlay i {
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .video-info {
+            padding: 1rem;
+        }
+        
+        .video-info h5 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .video-info h5 {
+            color: var(--light);
+        }
+        
+        .video-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .watch-btn {
+            background: var(--accent);
+            padding: 0.5rem 1.5rem;
+        }
+        
+        .watch-btn::before {
+            background: var(--primary);
+        }
+        
+        .pdfs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .pdf-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 10px;
+            align-items: center;
+        }
+        
+        body.dark-mode .pdf-item {
+            background: #1a252f;
+        }
+        
+        .pdf-icon {
+            font-size: 2.5rem;
+            color: #E74C3C;
+        }
+        
+        .pdf-info {
+            flex: 1;
+        }
+        
+        .pdf-info h5 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .pdf-info h5 {
+            color: var(--light);
+        }
+        
+        .pdf-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pdf-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .pdf-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .preview-btn, .download-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .preview-btn {
+            background: var(--accent);
+        }
+        
+        .preview-btn::before {
+            background: var(--primary);
+        }
+        
+        .download-btn {
+            background: var(--success);
+        }
+        
+        .download-btn::before {
+            background: var(--primary);
+        }
+        
+        .description-content h4 {
+            margin: 1.5rem 0 1rem;
+            color: var(--primary);
+        }
+        
+        body.dark-mode .description-content h4 {
+            color: var(--light);
+        }
+        
+        .description-content ul {
+            padding-right: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .description-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .no-courses, .no-content {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+            grid-column: 1 / -1;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stage-card {
+                min-width: 100%;
+            }
+            
+            .courses-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-info {
+                flex-direction: column;
+            }
+            
+            .course-detail-image {
+                width: 100%;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</body>
+</html>

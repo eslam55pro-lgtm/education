@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - منصة المحمدي التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="colors.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+    <!-- Admin Login -->
+    <div id="adminLogin" class="admin-login">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>لوحة تحكم المدرس</h2>
+                <p>منصة المحمدي التعليمية</p>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminToken">توكن GitHub</label>
+                    <input type="password" id="adminToken" required placeholder="أدخل توكن GitHub للوصول">
+                    <small class="help-text">التوكن مطلوب للوصول إلى لوحة التحكم</small>
+                </div>
+                
+                <button type="submit" class="btn submit-btn">
+                    <span>دخول إلى لوحة التحكم</span>
+                </button>
+                
+                <div class="login-info">
+                    <h4>معلومات التوكن:</h4>
+                    <p>• يجب أن يكون التوكن من نوع <strong>ghp_</strong></p>
+                    <p>• يجب أن يكون التوكن صالحاً ومسموحاً به</p>
+                    <p>• يمكن إنشاء توكن جديد من إعدادات GitHub</p>
+                    <button type="button" class="btn test-token-btn" onclick="generateTestToken()">
+                        <span>إنشاء توكن تجريبي</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-container">
+                <div class="admin-logo">
+                    <h1><i class="fas fa-chalkboard-teacher"></i> لوحة تحكم المدرس</h1>
+                    <p>مرحباً، الأستاذ أسامة المحمدي</p>
+                </div>
+                
+                <div class="admin-actions">
+                    <button class="btn logout-btn" onclick="logoutAdmin()">
+                        <span>تسجيل الخروج</span>
+                    </button>
+                    <button class="btn refresh-btn" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Content -->
+        <div class="admin-content">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <nav class="admin-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="students">
+                        <i class="fas fa-users"></i>
+                        <span>إدارة الطلاب</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="videos">
+                        <i class="fas fa-video"></i>
+                        <span>إدارة الفيديوهات</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="courses">
+                        <i class="fas fa-book"></i>
+                        <span>إدارة الكورسات</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="pdfs">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>إدارة الملفات</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="subscriptions">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>طلبات الاشتراك</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="messages">
+                        <i class="fas fa-comments"></i>
+                        <span>الرسائل</span>
+                    </a>
+                    
+                    <a href="#" class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="token-info">
+                        <h4>حالة التوكن:</h4>
+                        <div class="token-status active">
+                            <i class="fas fa-check-circle"></i>
+                            <span>نشط</span>
+                        </div>
+                        <small id="tokenExpiry">ينتهي في: 30 يوم</small>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main">
+                <!-- Dashboard Section -->
+                <section id="dashboardSection" class="admin-section active">
+                    <h2 class="section-title">لوحة التحكم الرئيسية</h2>
+                    
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon students">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalStudents">0</h3>
+                                <p>طالب مسجل</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon videos">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalVideos">0</h3>
+                                <p>فيديو تعليمي</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon courses">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalCourses">0</h3>
+                                <p>كورس متاح</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon revenue">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalRevenue">0</h3>
+                                <p>جنيه إيرادات</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card recent-students">
+                            <div class="card-header">
+                                <h3>آخر الطلاب المسجلين</h3>
+                                <a href="#" class="view-all" data-section="students">عرض الكل</a>
+                            </div>
+                            <div class="card-body">
+                                <div id="recentStudentsList" class="students-list">
+                                    <!-- سيتم ملؤها جافاسكريبت -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card platform-stats">
+                            <div class="card-header">
+                                <h3>إحصائيات المنصة</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="platformStatsChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card quick-actions">
+                            <div class="card-header">
+                                <h3>إجراءات سريعة</h3>
+                            </div>
+                            <div class="card-body">
+                                <button class="action-btn" onclick="showAddStudentModal()">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>إضافة طالب جديد</span>
+                                </button>
+                                <button class="action-btn" onclick="showAddVideoModal()">
+                                    <i class="fas fa-video"></i>
+                                    <span>رفع فيديو جديد</span>
+                                </button>
+                                <button class="action-btn" onclick="showAddPdfModal()">
+                                    <i class="fas fa-file-upload"></i>
+                                    <span>رفع ملف PDF</span>
+                                </button>
+                                <button class="action-btn" onclick="showAddCourseModal()">
+                                    <i class="fas fa-book-medical"></i>
+                                    <span>إضافة كورس جديد</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card system-info">
+                            <div class="card-header">
+                                <h3>معلومات النظام</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-item">
+                                    <span>إصدار المنصة:</span>
+                                    <span id="platformVersion">1.0.0</span>
+                                </div>
+                                <div class="info-item">
+                                    <span>آخر تحديث:</span>
+                                    <span id="lastUpdate">2023-11-15</span>
+                                </div>
+                                <div class="info-item">
+                                    <span>عدد الزيارات:</span>
+                                    <span id="totalVisits">1,245</span>
+                                </div>
+                                <div class="info-item">
+                                    <span>حالة الخادم:</span>
+                                    <span class="status active">نشط</span>
+                                </div>
+                                <div class="info-item">
+                                    <span>مساحة التخزين:</span>
+                                    <span id="storageUsed">245 ميجابايت / 1 جيجابايت</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Students Management Section -->
+                <section id="studentsSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">إدارة الطلاب</h2>
+                        <button class="btn add-btn" onclick="showAddStudentModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>إضافة طالب جديد</span>
+                        </button>
+                    </div>
+                    
+                    <div class="section-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="studentSearch" placeholder="ابحث عن طالب بالاسم أو الهاتف...">
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="studentStageFilter">
+                                <option value="">جميع المراحل</option>
+                                <option value="اعدادي">إعدادي</option>
+                                <option value="ثانوي">ثانوي</option>
+                            </select>
+                            
+                            <select id="studentStatusFilter">
+                                <option value="">جميع الحالات</option>
+                                <option value="active">نشط</option>
+                                <option value="inactive">غير نشط</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>الاسم</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>المرحلة</th>
+                                    <th>الصف</th>
+                                    <th>ولي الأمر</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- سيتم ملؤها جافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-footer">
+                        <div class="pagination">
+                            <button class="page-btn" disabled>السابق</button>
+                            <span class="page-info">الصفحة 1 من 5</span>
+                            <button class="page-btn">التالي</button>
+                        </div>
+                        <div class="table-summary">
+                            <span id="studentsCount">0</span> طالب
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Videos Management Section -->
+                <section id="videosSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">إدارة الفيديوهات</h2>
+                        <button class="btn add-btn" onclick="showAddVideoModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>رفع فيديو جديد</span>
+                        </button>
+                    </div>
+                    
+                    <div class="section-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="videoSearch" placeholder="ابحث عن فيديو...">
+                        </div>
+                        
+                        <div class="filter-controls">
+                            <select id="videoStageFilter">
+                                <option value="">جميع المراحل</option>
+                                <option value="اعدادي">إعدادي</option>
+                                <option value="ثانوي">ثانوي</option>
+                            </select>
+                            
+                            <select id="videoCourseFilter">
+                                <option value="">جميع الكورسات</option>
+                                <!-- سيتم ملؤها جافاسكريبت -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="videos-grid">
+                        <!-- سيتم ملؤها جافاسكريبت -->
+                    </div>
+                </section>
+
+                <!-- Courses Management Section -->
+                <section id="coursesSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">إدارة الكورسات</h2>
+                        <button class="btn add-btn" onclick="showAddCourseModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>إضافة كورس جديد</span>
+                        </button>
+                    </div>
+                    
+                    <div class="courses-grid-admin">
+                        <!-- سيتم ملؤها جافاسكريبت -->
+                    </div>
+                </section>
+
+                <!-- PDFs Management Section -->
+                <section id="pdfsSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">إدارة الملفات PDF</h2>
+                        <button class="btn add-btn" onclick="showAddPdfModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>رفع ملف جديد</span>
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>اسم الملف</th>
+                                    <th>الوصف</th>
+                                    <th>الكورس</th>
+                                    <th>المرحلة</th>
+                                    <th>الحجم</th>
+                                    <th>تاريخ الرفع</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pdfsTableBody">
+                                <!-- سيتم ملؤها جافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Subscriptions Section -->
+                <section id="subscriptionsSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">طلبات الاشتراك</h2>
+                    </div>
+                    
+                    <div class="subscriptions-list">
+                        <!-- سيتم ملؤها جافاسكريبت -->
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section id="messagesSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">الرسائل والاستفسارات</h2>
+                    </div>
+                    
+                    <div class="messages-container">
+                        <!-- سيتم ملؤها جافاسكريبت -->
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settingsSection" class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title">إعدادات المنصة</h2>
+                    </div>
+                    
+                    <div class="settings-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" data-tab="general">عام</button>
+                            <button class="tab-btn" data-tab="seo">SEO</button>
+                            <button class="tab-btn" data-tab="payment">الدفع</button>
+                            <button class="tab-btn" data-tab="security">الأمان</button>
+                            <button class="tab-btn" data-tab="backup">النسخ الاحتياطي</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div id="generalTab" class="tab-pane active">
+                                <form id="generalSettingsForm">
+                                    <div class="form-group">
+                                        <label for="platformName">اسم المنصة</label>
+                                        <input type="text" id="platformName" value="منصة المحمدي التعليمية">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="teacherName">اسم المدرس</label>
+                                        <input type="text" id="teacherName" value="أسامة المحمدي">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="teacherPhone">رقم هاتف المدرس</label>
+                                        <input type="tel" id="teacherPhone" value="+201123961290">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="teacherEmail">بريد المدرس</label>
+                                        <input type="email" id="teacherEmail" value="info@almohamady.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="subscriptionPrice">سعر الاشتراك (جنية)</label>
+                                        <input type="number" id="subscriptionPrice" value="500">
+                                    </div>
+                                    
+                                    <button type="submit" class="btn save-btn">
+                                        <span>حفظ التغييرات</span>
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div id="seoTab" class="tab-pane">
+                                <form id="seoSettingsForm">
+                                    <div class="form-group">
+                                        <label for="metaTitle">عنوان الموقع (Meta Title)</label>
+                                        <input type="text" id="metaTitle" value="منصة المحمدي التعليمية - تعليم اللغة العربية">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="metaDescription">وصف الموقع (Meta Description)</label>
+                                        <textarea id="metaDescription" rows="4">منصة تعليمية متخصصة في تدريس اللغة العربية للمرحلتين الإعدادية والثانوية مع الأستاذ أسامة المحمدي</textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="metaKeywords">الكلمات المفتاحية</label>
+                                        <textarea id="metaKeywords" rows="3">تعليم, لغة عربية, نحو, بلاغة, إعدادي, ثانوي, مصر, دروس أونلاين</textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="googleAnalytics">كود Google Analytics</label>
+                                        <textarea id="googleAnalytics" rows="4" placeholder="أدخل كود التتبع"></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn save-btn">
+                                        <span>حفظ إعدادات SEO</span>
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <div id="paymentTab" class="tab-pane">
+                                <form id="paymentSettingsForm">
+                                    <div class="form-group">
+                                        <label for="bankName">اسم البنك</label>
+                                        <input type="text" id="bankName" value="البنك الأهلي المصري">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="accountNumber">رقم الحساب</label>
+                                        <input type="text" id="accountNumber" value="123456789">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="accountName">اسم صاحب الحساب</label>
+                                        <input type="text" id="accountName" value="أسامة المحمدي">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="paymentInstructions">تعليمات الدفع</label>
+                                        <textarea id="paymentInstructions" rows="4">قم بالتحويل على الحساب المذكور ثم أرسل صورة التحويل مع بياناتك عبر نموذج الاشتراك</textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn save-btn">
+                                        <span>حفظ إعدادات الدفع</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddStudentModal()">&times;</span>
+            <h2>إضافة طالب جديد</h2>
+            <form id="addStudentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newStudentName">الاسم الرباعي</label>
+                        <input type="text" id="newStudentName" required placeholder="أدخل الاسم الرباعي">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newStudentPhone">رقم الهاتف</label>
+                        <input type="tel" id="newStudentPhone" required placeholder="أدخل رقم الهاتف">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newStudentPassword">كلمة المرور</label>
+                        <input type="password" id="newStudentPassword" required placeholder="أدخل كلمة المرور">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newStudentStage">المرحلة الدراسية</label>
+                        <select id="newStudentStage" required>
+                            <option value="">اختر المرحلة</option>
+                            <option value="اعدادي">إعدادي</option>
+                            <option value="ثانوي">ثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newStudentGrade">الصف الدراسي</label>
+                        <select id="newStudentGrade" required>
+                            <option value="">اختر الصف</option>
+                            <option value="1">الصف الأول</option>
+                            <option value="2">الصف الثاني</option>
+                            <option value="3">الصف الثالث</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newStudentParent">رقم ولي الأمر</label>
+                        <input type="tel" id="newStudentParent" required placeholder="أدخل رقم ولي الأمر">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newStudentGovernorate">المحافظة</label>
+                    <input type="text" id="newStudentGovernorate" required placeholder="أدخل المحافظة">
+                </div>
+                
+                <button type="submit" class="btn submit-btn">
+                    <span>إضافة الطالب</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addVideoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddVideoModal()">&times;</span>
+            <h2>رفع فيديو جديد</h2>
+            <form id="addVideoForm">
+                <div class="form-group">
+                    <label for="videoTitle">عنوان الفيديو</label>
+                    <input type="text" id="videoTitle" required placeholder="أدخل عنوان الفيديو">
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoDescription">وصف الفيديو</label>
+                    <textarea id="videoDescription" rows="3" required placeholder="أدخل وصف الفيديو"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="videoCourse">الكورس</label>
+                        <select id="videoCourse" required>
+                            <option value="">اختر الكورس</option>
+                            <!-- سيتم ملؤها جافاسكريبت -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoStage">المرحلة</label>
+                        <select id="videoStage" required>
+                            <option value="">اختر المرحلة</option>
+                            <option value="اعدادي">إعدادي</option>
+                            <option value="ثانوي">ثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="videoDuration">مدة الفيديو (دقيقة)</label>
+                        <input type="number" id="videoDuration" required placeholder="مدة الفيديو">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="videoOrder">ترتيب الفيديو</label>
+                        <input type="number" id="videoOrder" required placeholder="رقم الترتيب">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoUrl">رابط الفيديو</label>
+                    <input type="url" id="videoUrl" required placeholder="أدخل رابط الفيديو">
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoThumbnail">صورة مصغرة للفيديو</label>
+                    <input type="file" id="videoThumbnail" accept="image/*" required>
+                    <div class="file-preview" id="thumbnailPreview"></div>
+                </div>
+                
+                <button type="submit" class="btn submit-btn">
+                    <span>رفع الفيديو</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addPdfModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddPdfModal()">&times;</span>
+            <h2>رفع ملف PDF جديد</h2>
+            <form id="addPdfForm">
+                <div class="form-group">
+                    <label for="pdfTitle">عنوان الملف</label>
+                    <input type="text" id="pdfTitle" required placeholder="أدخل عنوان الملف">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pdfDescription">وصف الملف</label>
+                    <textarea id="pdfDescription" rows="3" required placeholder="أدخل وصف الملف"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pdfCourse">الكورس</label>
+                        <select id="pdfCourse" required>
+                            <option value="">اختر الكورس</option>
+                            <!-- سيتم ملؤها جافاسكريبت -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pdfStage">المرحلة</label>
+                        <select id="pdfStage" required>
+                            <option value="">اختر المرحلة</option>
+                            <option value="اعدادي">إعدادي</option>
+                            <option value="ثانوي">ثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pdfType">نوع الملف</label>
+                    <select id="pdfType" required>
+                        <option value="">اختر النوع</option>
+                        <option value="كتاب">كتاب</option>
+                        <option value="امتحان">امتحان</option>
+                        <option value="ملخص">ملخص</option>
+                        <option value="تمرين">تمرين</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pdfFile">ملف PDF</label>
+                    <input type="file" id="pdfFile" accept=".pdf" required>
+                    <div class="file-info" id="pdfFileInfo"></div>
+                </div>
+                
+                <button type="submit" class="btn submit-btn">
+                    <span>رفع الملف</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addCourseModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddCourseModal()">&times;</span>
+            <h2>إضافة كورس جديد</h2>
+            <form id="addCourseForm">
+                <div class="form-group">
+                    <label for="courseTitle">عنوان الكورس</label>
+                    <input type="text" id="courseTitle" required placeholder="أدخل عنوان الكورس">
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseDescription">وصف الكورس</label>
+                    <textarea id="courseDescription" rows="3" required placeholder="أدخل وصف الكورس"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="courseType">نوع الكورس</label>
+                        <select id="courseType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="نصوص">نصوص</option>
+                            <option value="قراءة">قراءة</option>
+                            <option value="نحو">نحو</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseStage">المرحلة</label>
+                        <select id="courseStage" required>
+                            <option value="">اختر المرحلة</option>
+                            <option value="اعدادي">إعدادي</option>
+                            <option value="ثانوي">ثانوي</option>
+                            <option value="كلاهما">كلاهما</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="courseThumbnail">صورة الكورس</label>
+                    <input type="file" id="courseThumbnail" accept="image/*" required>
+                    <div class="file-preview" id="courseThumbnailPreview"></div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="coursePrice">سعر الكورس (جنية)</label>
+                        <input type="number" id="coursePrice" value="0" placeholder="0 للكورسات المجانية">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="courseOrder">ترتيب الكورس</label>
+                        <input type="number" id="courseOrder" required placeholder="رقم الترتيب">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn submit-btn">
+                    <span>إضافة الكورس</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modals will be dynamically created -->
+
+    <script src="script.js"></script>
+    <script src="git_token.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+    
+    <!-- Chart.js for statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

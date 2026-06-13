@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة المحمدي التعليمية - تعليم مميز مع الأستاذ أسامة المحمدي">
+    <title>منصة المحمدي التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- Dark/Light Mode Toggle -->
+    <div class="theme-toggle">
+        <button id="themeBtn" aria-label="تبديل الوضع">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-book-open"></i></span>
+                    <div class="logo-text">
+                        <h1>المحمدي</h1>
+                        <span class="sub-logo">المنصة التعليمية</span>
+                    </div>
+                </div>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active">الرئيسية</a>
+                    <a href="#about" class="nav-link">عن المنصة</a>
+                    <a href="#courses" class="nav-link">الكورسات</a>
+                    <a href="courses.html" class="nav-link">مراحل التعليم</a>
+                    <a href="connect.html" class="nav-link">التواصل</a>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-outline" onclick="openLoginModal()">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </button>
+                    <button class="btn btn-primary" onclick="openSubscribeModal()">
+                        <i class="fas fa-user-plus"></i> اشتراك
+                    </button>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>الأفضل في تدريس اللغة العربية</span>
+            </div>
+            <h2 class="hero-title">
+                أتقِن اللغة العربية
+                <span class="hero-title-highlight">مع أفضل المدرسين</span>
+            </h2>
+            <p class="hero-subtitle">منصة المحمدي التعليمية — حيث يصبح النحو والصرف والبلاغة سهلاً وممتعاً</p>
+            <div class="hero-actions">
+                <button class="btn btn-hero" onclick="openSubscribeModal()">
+                    <span>ابدأ رحلتك الآن</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="btn btn-ghost" onclick="document.getElementById('teacher').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-play-circle"></i>
+                    <span>تعرّف على المدرس</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>+500</strong>
+                    <span>طالب متفوق</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <strong>15+</strong>
+                    <span>سنة خبرة</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <strong>98%</strong>
+                    <span>رضا الأولياء</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-dot"></div>
+            <span>اسحب للأسفل</span>
+        </div>
+    </section>
+
+    <!-- Teacher Section -->
+    <section id="teacher" class="teacher-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">من نحن</span>
+                <h2 class="section-title">معلم المنصة</h2>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-image-wrap">
+                    <div class="teacher-image">
+                        <img src="assets/images/teacher.jpg" alt="الأستاذ أسامة المحمدي" onerror="this.src='https://ui-avatars.com/api/?name=أسامة+المحمدي&background=0D1B2A&color=C9A84C&size=400&font-size=0.3'">
+                    </div>
+                    <div class="teacher-badge">
+                        <i class="fas fa-award"></i>
+                        <span>ماجستير لغة عربية</span>
+                    </div>
+                    <div class="teacher-exp-badge">
+                        <strong>+15</strong>
+                        <span>سنة</span>
+                    </div>
+                </div>
+                <div class="teacher-info">
+                    <p class="teacher-label">مدرس اللغة العربية</p>
+                    <h3>الأستاذ أسامة المحمدي</h3>
+                    <p class="teacher-description">
+                        مدرس لغة عربية متخصص بخبرة تزيد عن 15 عاماً في تدريس المرحلتين الإعدادية والثانوية.
+                        حاصل على ماجستير في اللغة العربية وآدابها، ومتخصص في تدريس النحو والصرف والبلاغة والأدب.
+                        يتميز بأسلوب مبتكر يجعل المادة سهلة وممتعة لجميع الطلاب.
+                    </p>
+                    <div class="teacher-tags">
+                        <span><i class="fas fa-check"></i> النحو والإعراب</span>
+                        <span><i class="fas fa-check"></i> الصرف</span>
+                        <span><i class="fas fa-check"></i> البلاغة</span>
+                        <span><i class="fas fa-check"></i> الأدب العربي</span>
+                    </div>
+                    <div class="teacher-actions">
+                        <button class="btn btn-primary" onclick="location.href='courses.html'">
+                            <i class="fas fa-book"></i> عرض الكورسات
+                        </button>
+                        <button class="btn btn-outline" onclick="location.href='connect.html'">
+                            <i class="fas fa-comment-dots"></i> التواصل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header light">
+                <span class="section-eyebrow">لماذا نحن</span>
+                <h2 class="section-title">مميزات المنصة</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>فيديوهات تعليمية</h3>
+                    <p>شرح مبسط مع أمثلة تطبيقية لفهم أعمق وأشمل للمادة العلمية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>ملخصات واختبارات</h3>
+                    <p>ملخصات شاملة واختبارات دورية لتقييم مستوى الطلاب بدقة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>متابعة مباشرة</h3>
+                    <p>متابعة شخصية مستمرة وحل جميع المشكلات التي تواجه الطلاب</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-wrap">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>منصة متجاوبة</h3>
+                    <p>يمكن الوصول من أي جهاز — كمبيوتر، تابلت، أو موبايل بكل سهولة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Preview -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">تعلّم معنا</span>
+                <h2 class="section-title">الكورسات المتاحة</h2>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-card-top">
+                        <div class="course-level">إعدادي</div>
+                        <div class="course-icon"><i class="fas fa-pen-nib"></i></div>
+                    </div>
+                    <h3>النحو والإعراب</h3>
+                    <p>شرح مبسط لقواعد النحو مع تدريبات عملية متنوعة</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 24 فيديو</span>
+                        <span><i class="fas fa-file-alt"></i> 10 اختبارات</span>
+                    </div>
+                    <button class="btn btn-course" onclick="location.href='courses.html'">
+                        عرض الدورة <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+
+                <div class="course-card featured">
+                    <div class="course-card-top">
+                        <div class="course-level">ثانوي</div>
+                        <div class="course-icon"><i class="fas fa-feather-alt"></i></div>
+                    </div>
+                    <div class="course-featured-badge">الأكثر طلباً</div>
+                    <h3>البلاغة والأدب</h3>
+                    <p>تحليل النصوص الأدبية ودراسة البلاغة العربية بعمق</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 32 فيديو</span>
+                        <span><i class="fas fa-file-alt"></i> 15 اختبارات</span>
+                    </div>
+                    <button class="btn btn-course" onclick="location.href='courses.html'">
+                        عرض الدورة <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-card-top">
+                        <div class="course-level">إعدادي & ثانوي</div>
+                        <div class="course-icon"><i class="fas fa-language"></i></div>
+                    </div>
+                    <h3>الصرف والتحويل</h3>
+                    <p>أسس الصرف العربي وأنواع التحويل في الكلمات بشكل شامل</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-video"></i> 18 فيديو</span>
+                        <span><i class="fas fa-file-alt"></i> 8 اختبارات</span>
+                    </div>
+                    <button class="btn btn-course" onclick="location.href='courses.html'">
+                        عرض الدورة <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Preview -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-inner">
+                <div class="about-deco">
+                    <div class="deco-ring"></div>
+                    <div class="deco-ring small"></div>
+                    <i class="fas fa-graduation-cap deco-icon"></i>
+                </div>
+                <div class="about-content">
+                    <span class="section-eyebrow">رسالتنا</span>
+                    <h2 class="section-title">عن منصة المحمدي</h2>
+                    <p class="about-text">
+                        منصة تعليمية متكاملة تهدف إلى تقديم تعليم مميز في اللغة العربية لطلاب المرحلتين الإعدادية والثانوية،
+                        من خلال شرح مبسط وشامل يسهّل على الطلاب فهم المادة واستيعابها.
+                        نحن نؤمن بأن التعليم الجيد هو أساس تقدم الأمم ومستقبل أجيالنا القادمة.
+                    </p>
+                    <div class="about-points">
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>محتوى متوافق مع المنهج المصري</span>
+                        </div>
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تحديثات مستمرة للمواد التعليمية</span>
+                        </div>
+                        <div class="about-point">
+                            <i class="fas fa-check-circle"></i>
+                            <span>دعم فني وتعليمي على مدار الأسبوع</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="location.href='about.html'">
+                        المزيد عن المنصة <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-book-open"></i>
+                        <div>
+                            <h2>المحمدي</h2>
+                            <span>المنصة التعليمية</span>
+                        </div>
+                    </div>
+                    <p>تعليم مميز في اللغة العربية لجميع المراحل الدراسية في مصر والوطن العربي.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="تيك توك"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-nav">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#teacher"><i class="fas fa-chevron-left"></i> المعلم</a></li>
+                        <li><a href="#courses"><i class="fas fa-chevron-left"></i> الكورسات</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-left"></i> عن المنصة</a></li>
+                        <li><a href="connect.html"><i class="fas fa-chevron-left"></i> التواصل</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> <span>+201123961290</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>info@almohamady.com</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>مصر — جميع المحافظات</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; منصة المحمدي التعليمية 2024</p>
+                <a href="admin.html" class="admin-link">
+                    <i class="fas fa-cog"></i> لوحة التحكم
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-overlay" onclick="closeLoginModal()"></div>
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeLoginModal()" aria-label="إغلاق">&times;</button>
+            <div class="modal-icon"><i class="fas fa-sign-in-alt"></i></div>
+            <h2 id="loginTitle">تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginPhone">رقم الهاتف</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="loginPhone" required placeholder="أدخل رقم هاتفك">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginStage">المرحلة الدراسية</label>
+                    <div class="input-wrap">
+                        <i class="fas fa-graduation-cap"></i>
+                        <select id="loginStage" required>
+                            <option value="">اختر المرحلة</option>
+                            <option value="اعدادي">إعدادي</option>
+                            <option value="ثانوي">ثانوي</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> دخول
+                </button>
+            </form>
+            <p class="modal-footer-text">
+                ليس لديك حساب؟
+                <a href="#" onclick="closeLoginModal(); openSubscribeModal()">اشترك الآن</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Subscribe Modal -->
+    <div id="subscribeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
+        <div class="modal-overlay" onclick="closeSubscribeModal()"></div>
+        <div class="modal-content modal-wide">
+            <button class="close-modal" onclick="closeSubscribeModal()" aria-label="إغلاق">&times;</button>
+            <div class="modal-icon"><i class="fas fa-user-plus"></i></div>
+            <h2 id="subscribeTitle">اشتراك في المنصة</h2>
+            <div class="price-badge">
+                <i class="fas fa-tag"></i>
+                رسوم الاشتراك: <strong>500 جنيهاً مصرياً</strong>
+            </div>
+            <form id="subscribeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">الاسم الرباعي للطالب</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="studentName" required placeholder="أدخل الاسم الرباعي">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPhone">رقم هاتف الطالب</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="studentPhone" required placeholder="رقم الهاتف">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parentPhone">رقم هاتف ولي الأمر</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-phone-alt"></i>
+                            <input type="tel" id="parentPhone" required placeholder="رقم ولي الأمر">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="governorate">المحافظة</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="governorate" required placeholder="المحافظة">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stage">المرحلة الدراسية</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-graduation-cap"></i>
+                            <select id="stage" required>
+                                <option value="">اختر المرحلة</option>
+                                <option value="اعدادي">إعدادي</option>
+                                <option value="ثانوي">ثانوي</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="grade">الصف الدراسي</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-list-ol"></i>
+                            <select id="grade" required>
+                                <option value="">اختر الصف</option>
+                                <option value="1">الصف الأول</option>
+                                <option value="2">الصف الثاني</option>
+                                <option value="3">الصف الثالث</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-box">
+                    <div class="payment-box-header">
+                        <i class="fas fa-university"></i>
+                        <h4>بيانات التحويل البنكي</h4>
+                    </div>
+                    <div class="payment-details">
+                        <div><span>رقم الحساب:</span> <strong>123456789</strong></div>
+                        <div><span>اسم المستفيد:</span> <strong>أسامة المحمدي</strong></div>
+                        <div><span>البنك:</span> <strong>البنك الأهلي المصري</strong></div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transferNumber">رقم التحويل</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-hashtag"></i>
+                            <input type="text" id="transferNumber" required placeholder="رقم التحويل من البنك">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="transferFrom">التحويل من رقم</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-mobile-alt"></i>
+                            <input type="tel" id="transferFrom" required placeholder="رقم الهاتف المحوِّل">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="transferImage">صورة إيصال التحويل</label>
+                    <label for="transferImage" class="file-upload-label" id="fileLabel">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>اضغط لرفع صورة الإيصال</span>
+                    </label>
+                    <input type="file" id="transferImage" accept="image/*" required style="display:none">
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-paper-plane"></i> إرسال طلب الاشتراك
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="data.js"></script>
+    <script>
+        // File upload preview
+        document.getElementById('transferImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const preview = document.getElementById('filePreview');
+                    preview.innerHTML = `<img src="${ev.target.result}" alt="صورة الإيصال">`;
+                };
+                reader.readAsDataURL(file);
+                document.getElementById('fileLabel').querySelector('span').textContent = file.name;
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Menu toggle
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+            document.getElementById('menuToggle').classList.toggle('active');
+        });
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        function openSubscribeModal() {
+            document.getElementById('subscribeModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSubscribeModal() {
+            document.getElementById('subscribeModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Theme toggle
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        });
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('navLinks').classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
