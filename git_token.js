@@ -2,8 +2,7 @@
 
 // توكنات GitHub المسموح بها للوصول للوحة التحكم
 const ALLOWED_TOKENS = [
-    "ghp_1234567890abcdefghijklmnopqrstuvwxyzABCD", // مثال لتوكن
-    "ghp_9876543210zyxwvutsrqponmlkjihgfedcbaZYXW" // مثال آخر
+    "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"
 ];
 
 // معلومات المنصة
